@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>o3jobs · Job monitor</title>
+<style>
+:root{color-scheme:light;font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#203047;background:#f6f8fb;--line:#dce3ec;--muted:#54657b;--navy:#192c46}
+*{box-sizing:border-box}body{margin:0}button,input{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3973c1;outline-offset:2px}header{background:var(--navy);color:white;display:flex;align-items:center;gap:18px;height:56px;padding:0 max(22px,calc((100vw - 1240px)/2))}header b{font-size:24px;letter-spacing:-1px}header b span{color:#a2c6ff}header small{margin-left:auto;color:#d1dcee}main{max-width:1284px;margin:auto;padding:30px 22px}h1{font-size:30px;letter-spacing:-1px;margin:0}p{margin:4px 0;color:var(--muted)}.top,.views,.pills,.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.top,.toolbar{justify-content:space-between}.views{margin:22px 0 16px;border-bottom:1px solid #ccd6e1;gap:18px}.views button{background:none;border:0;border-bottom:3px solid transparent;padding:8px 2px;font-weight:650}.views button[aria-pressed=true]{border-color:#376ac0;color:#245aa9}.workspace{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px}aside{padding:10px 0}aside h2,.filterLabel{font-size:13px;font-weight:650;margin:0 0 8px}:is(#projects,#clients) button{display:flex;width:100%;align-items:center;gap:9px;border:1px solid transparent;border-radius:7px;background:transparent;padding:9px;text-align:left;font-weight:600}:is(#projects,#clients) button[aria-pressed=true]{background:white;border-color:#cbd6e4;box-shadow:0 1px 2px #182c4610}:is(#projects,#clients) button:hover{background:#eef2f8}.num{margin-left:auto;font:12px ui-monospace,monospace;color:var(--muted)}.client{font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:8px}.dot{width:10px;height:10px;border-radius:3px;flex:none;background:var(--color,#7588a1)}.client-color-1{--color:#8759af}.client-color-2{--color:#3d81bc}.client-color-3{--color:#398779}.client-color-4{--color:#c77b38}.toolbar{margin:8px 0 14px}.pills button,.reset{border:1px solid var(--line);background:white;border-radius:6px;padding:6px 10px}.pills button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:white}input{border:1px solid var(--line);border-radius:6px;background:white;padding:7px 10px;width:190px}.panel{background:white;border:1px solid var(--line);border-radius:8px;overflow:hidden}.row,.labels{display:grid;grid-template-columns:108px minmax(120px,1fr) minmax(148px,1.1fr) 78px 55px 87px 9px;align-items:center;gap:10px;padding:16px}.labels{background:#edf2f7;color:#46596f;padding-block:9px;font-size:12px;font-weight:600}.job{border-top:1px solid var(--line)}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}summary:hover,details[open] summary{background:#f5f8fd}.jobtitle{display:block;font-size:15px}.checkpoint,.session{display:block;font-size:13px;color:var(--muted);margin-top:3px}.status{font-size:12px;font-weight:650;border-radius:5px;padding:3px 7px;width:max-content;background:#eaf2ff;color:#285b9b}.Waiting{background:#fff0ce;color:#795109}.Unverified{background:#f9e9e4;color:#8c432c}.Completed{background:#e0f2e8;color:#226447}.time{font-variant-numeric:tabular-nums}.arrow{color:#61738a}details[open] .arrow{transform:rotate(90deg)}.expanded{background:#f8fafd;padding:6px 22px 20px 148px}.expanded p{margin:5px 0}.expanded strong{color:#263b54}
+.expanded{padding-top:14px;padding-left:134px}
+.expanded h3{font-size:13px;margin:0 0 5px}
+.expanded section+section,.expanded p+section{margin-top:14px}
+.expanded ul{list-style:disc;padding-left:1.25rem;margin:0}
+.expanded li{padding-left:2px;margin:4px 0}
+.expanded li::marker{color:#718399}
+.events time{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums;margin-right:9px;white-space:nowrap}
+.expanded .job-id{margin-top:12px;font-size:12px;color:var(--muted)}
+.count{margin:9px 0;font-size:13px;color:var(--muted)}.empty{padding:24px}.mobile{display:none}
+@media(max-width:950px){.workspace{display:block}aside{padding:0 0 8px}:is(#projects,#clients){display:flex;flex-wrap:wrap;gap:5px}:is(#projects,#clients) button{width:auto}.num{margin-left:3px}.expanded{padding-left:20px}}
+@media(max-width:700px){main{padding:18px 12px}.top{align-items:start}.labels{display:none}.row{grid-template-columns:1fr auto auto;gap:6px 14px;padding:14px}.row .client{grid-column:1/3}.row .stateCell{grid-column:3;grid-row:1;justify-self:end}.info{grid-column:1/-1;grid-row:2}.mobile{display:inline;color:var(--muted);font-size:12px}.arrow{justify-self:end}.toolbar input{width:100%}.expanded{padding:4px 14px 16px}.views{margin-top:12px}.top p{font-size:13px}}
+ .meter,.steps{display:flex;height:6px;overflow:hidden;margin-top:6px;border-radius:3px;background:#e2e8ef}.meter i,.steps .done{background:#3974a3}.steps{gap:3px;background:transparent}.steps i{flex:1;border-radius:2px;background:#e2e8ef}.steps .current{background:repeating-linear-gradient(135deg,#6798bd 0 3px,#c3d8e7 3px 6px)}.metric{display:block;font-size:13px;font-weight:650}.hint{display:block;font-size:12px;line-height:1.4;color:var(--muted);margin-top:3px}.progressCell{min-width:0}.time small{font-size:11px}.labels{gap:10px}@media(max-width:700px){.progressCell{grid-row:3;grid-column:1/-1;margin:2px 0 6px}}
+.side{margin-bottom:16px}.failed,.cancelled{background:#fae9e5;color:#843f2c}.info,.progressCell,.expanded,.client{overflow-wrap:anywhere}.scopeBtn{overflow-wrap:anywhere}.metric progress{display:block;width:100%;height:7px;accent-color:#3974a3;margin:4px 0}.warn{color:#864817}.hint{font-weight:400}.row{min-width:0}.time{font-size:13px}
+</style></head><body>
+<header><b><span>o3</span>jobs</b><small>Local workspace</small></header>
+<main><div class="top"><h1>Background jobs</h1><p><span id="refreshed">Loading…</span></p></div>
+<nav class="views" aria-label="Job view"><button id="outstanding">Outstanding</button><button id="completed">History</button></nav>
+<div class="workspace"><aside><h2>Clients</h2><div id="clients" class="side" role="group" aria-label="Filter by client"></div><h2>Projects</h2><div id="projects" role="group" aria-label="Filter by client or project"></div></aside>
+<section aria-label="Jobs"><div class="toolbar"><div id="choices" class="pills" role="group"></div><input id="search" type="search" placeholder="Search jobs or sessions" aria-label="Search jobs or sessions"></div>
+<p class="count" id="scope" aria-live="polite"></p><div class="panel"><div class="labels"><span>Client / project</span><span>Job</span><span>Progress</span><span>Status</span><span>Elapsed</span><span id="when">ETA</span><span></span></div><div id="rows"></div></div></section></div></main>
+<script>
+'use strict';
+const el = id => document.getElementById(id);
+const escapeHTML = value => String(value ?? '').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label = s => s.charAt(0).toUpperCase() + s.slice(1);
+let jobs = [], history = false, client = '', project = '', status = '', days = 7;
+let lastPaint, inFlight = false;
+const expanded = new Set();
+const fmt = new Intl.DateTimeFormat(undefined,{month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'});
+function date(value){return fmt.format(new Date(value))}
+function age(ms){
+ const m = Math.max(0,Math.floor(ms/60000));
+ if(m<1)return '<1m';
+ if(m<60)return m+'m';
+ return Math.floor(m/60)+'h '+m%60+'m';
+}
+function filterButton(value,title,on,count){
+ const amount = count===undefined?'':'<span class="num">'+count+'</span>';
+ return '<button class="scopeBtn" data-filter="'+escapeHTML(value)+'" aria-pressed="'+on+'">'+escapeHTML(title)+amount+'</button>';
+}
+function progress(job){
+ const p=job.progress;
+ if(job.finished_at)return escapeHTML(job.result);
+ let countBar="";
+ if(p.total){
+  const pct=Math.round(100*p.count/p.total);
+  countBar='<span class="metric">'+pct+'%<progress aria-label="Job progress" value="'+p.count+'" max="'+p.total+'"></progress></span>'+
+    escapeHTML(p.count.toLocaleString()+' / '+p.total.toLocaleString()+' '+(p.unit||'items'));
+ }
+ if(p.steps.length){
+  const index=p.steps.indexOf(p.step);
+  const bars=p.steps.map((_,i)=>'<i class="'+(i<index?'done':i===index?'current':'')+'"></i>').join('');
+  const next=p.steps[index+1];
+  return countBar+'<span class="metric">'+escapeHTML(p.step)+'</span><span class="steps" aria-hidden="true">'+bars+'</span>Step '+(index+1)+' of '+p.steps.length+(next?'<span class="hint">Next · '+escapeHTML(next)+'</span>':'');
+ }
+ return countBar || escapeHTML(p.note || 'Awaiting first checkpoint');
+}
+function checkpointPlan(job){
+ const {steps,step}=job.progress;
+ if(!steps.length)return '';
+ const items=steps.map(name=>{
+  const active=name===step;
+  const marker=active?(job.finished_at?' · Last reported':' · Current'):'';
+  return '<li>'+(active?'<strong>'+escapeHTML(name)+marker+'</strong>':escapeHTML(name))+'</li>';
+ }).join('');
+ return '<section><h3>Planned checkpoints</h3><ul>'+items+'</ul></section>';
+}
+function eventText(e){
+ const state=e.kind==='start'?'Started':e.state;
+ const parts=[e.steps?'Plan: '+e.steps.join(' → '):'',e.note,e.result,e.step,e.count!=null?'Count '+e.count:'',state,e.eta_at?'ETA '+date(e.eta_at):''];
+ return parts.filter(Boolean).join(' · ') || label(e.kind);
+}
+function row(j){
+ const end=j.finished_at, now=Date.now(), checked=j.last_checked_at && j.last_checked_at>=j.last_reported_at, recent=checked?j.last_checked_at:j.last_reported_at;
+ const forecast=end?'':j.eta_at?(Date.parse(j.eta_at)<now?'Estimate passed':j.eta_revised?'Revised estimate':'Launch estimate'):'No estimate';
+ const origin=[j.agent,j.session_name || j.session_id].filter(Boolean).join(' / ') || 'Session unknown';
+ const stamp=end||j.eta_at;
+ const outcome=label(j.status);
+ const goal=j.goal?.trim();
+ const showGoal=goal && goal.toLowerCase()!==j.title.trim().toLowerCase();
+ const note=!end && j.progress.note && (j.progress.total || j.progress.steps.length)?j.progress.note:'';
+ return '<details class="job" data-job="'+j.id+'" '+(expanded.has(j.id)?'open':'')+'><summary class="row">'+
+  '<span class="client">'+escapeHTML([j.client,j.project].filter(Boolean).join(' / '))+'</span>'+
+  '<span class="info"><strong class="jobtitle">'+escapeHTML(j.title)+'</strong><span class="hint">'+escapeHTML(origin)+'</span></span>'+
+  '<span class="progressCell">'+progress(j)+'<span class="hint">'+escapeHTML(note)+'</span></span>'+
+  '<span class="stateCell"><span class="status '+outcome+' '+j.status+'">'+outcome+'</span><span class="hint">'+(checked?'Checked ':'Reported ')+escapeHTML(age(now-Date.parse(recent)))+' ago</span></span>'+
+  '<span class="time"><span class="mobile">Elapsed </span>'+escapeHTML(age((end?Date.parse(end):now)-Date.parse(j.started_at)))+'</span>'+
+  '<span class="time"><span class="mobile">'+(end?'Finished ':'ETA ')+'</span>'+escapeHTML(stamp?date(stamp):'—')+'<small class="hint">'+forecast+'</small></span>'+
+  '<span class="arrow" aria-hidden="true">›</span></summary><div class="expanded">'+
+  (showGoal?'<p>'+escapeHTML(goal)+'</p>':'')+
+  (j.status_reason?'<p class="warn">'+escapeHTML(j.status_reason)+'</p>':'')+
+  checkpointPlan(j)+'<section><h3>Activity</h3><ul class="events">'+j.events.slice().reverse().map(e=>
+   '<li><time datetime="'+escapeHTML(e.at)+'">'+escapeHTML(date(e.at))+'</time> '+escapeHTML(eventText(e))+'</li>'
+  ).join('')+'</ul></section><p class="job-id">Job ID · '+escapeHTML(j.id)+'</p></div></details>';
+}
+function render(){
+ const focus=document.activeElement, filter=focus?.dataset?.filter, group=focus?.parentElement?.id;
+ const focusedJob=focus?.closest('summary')?.parentElement?.dataset.job;
+ const from=new Date();from.setHours(0,0,0,0);from.setDate(from.getDate()-days+1);
+ const pool=jobs.filter(j=>history?j.finished_at&&Date.parse(j.finished_at)>=from:!j.finished_at);
+ if(history)pool.sort((a,b)=>b.finished_at.localeCompare(a.finished_at));
+ const search=el('search').value.trim().toLowerCase();
+ const matching=pool.filter(j=>[j.id,j.client,j.project,j.title,j.agent,j.goal,j.session_name,j.session_id,j.progress.note,j.progress.step,j.result].join(' ').toLowerCase().includes(search));
+ const clients=[...new Set(jobs.map(j=>j.client).filter(Boolean))].sort();
+ const owned=matching.filter(j=>!client||j.client===client);
+ const projects=[...new Set(jobs.filter(j=>!client||j.client===client).map(j=>j.project).filter(Boolean))].sort();
+ const scoped=owned.filter(j=>!project||j.project===project);
+ const filterStatus=j=>history||!status||status===j.status;
+ const list=scoped.filter(filterStatus);
+ el('clients').innerHTML=['',...clients].map(c=>filterButton(c,c||'All clients',c===client,matching.filter(j=>(!c||j.client===c)&&filterStatus(j)).length)).join('');
+ el('projects').innerHTML=['',...projects].map(p=>filterButton(p,p||'All projects',p===project,owned.filter(j=>(!p||j.project===p)&&filterStatus(j)).length)).join('');
+ el('choices').innerHTML=history?[1,7,30].map(d=>filterButton(d,d===1?'Today':d+' days',d===days)).join(''):
+  ['','running','waiting','unverified'].map(s=>filterButton(s,s?label(s):'All statuses',s===status)).join('');
+ el('choices').setAttribute('aria-label',history?'History period':'Job status');
+ el('completed').setAttribute('aria-pressed',history);el('outstanding').setAttribute('aria-pressed',!history);
+ el('outstanding').textContent='Outstanding · '+jobs.filter(j=>!j.finished_at).length;
+ el('scope').textContent=list.length+' '+(history?'finished':'outstanding')+' job'+(list.length===1?'':'s')+
+   (history?' · '+from.toLocaleDateString()+' – '+new Date().toLocaleDateString():'');
+ el('when').textContent=history?'Finished':'ETA';
+ el('rows').innerHTML=list.map(row).join('')||'<p class="empty">'+(jobs.length?'No jobs match this view.':'No jobs recorded. Start one with <code>o3jobs start "Job title"</code>.')+'</p>';
+ if(filter!==undefined && group)Array.from(el(group).children).find(b=>b.dataset.filter===filter)?.focus({preventScroll:true});
+ if(focusedJob)el('rows').querySelector('[data-job="'+focusedJob+'"] summary')?.focus({preventScroll:true});
+}
+function filters(id,set){
+ el(id).onclick=e=>{const b=e.target.closest('button');if(b){set(b.dataset.filter);render()}};
+}
+filters('clients',v=>{client=v;project=''});filters('projects',v=>project=v);
+filters('choices',v=>{if(history)days=Number(v);else status=v});
+el('outstanding').onclick=()=>{history=false;render()};el('completed').onclick=()=>{history=true;render()};
+el('search').oninput=render;
+el('rows').addEventListener('toggle',e=>{if(e.target.matches('details')){if(e.target.open)expanded.add(e.target.dataset.job);else expanded.delete(e.target.dataset.job)}},true);
+async function refresh(){
+ if(inFlight)return;inFlight=true;
+ try{
+  const response=await fetch('/api/jobs',{cache:'no-store'});if(!response.ok)throw Error();
+  jobs=await response.json();lastPaint=new Date();render();
+  el('refreshed').textContent='Updated '+lastPaint.toLocaleTimeString();
+ }catch{el('refreshed').textContent='Could not refresh'+(lastPaint?' · Last updated '+lastPaint.toLocaleTimeString():'')+'. Retrying…'}
+ finally{inFlight=false}
+}
+refresh();setInterval(refresh,5000);
+</script></body></html>
